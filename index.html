@@ -1,0 +1,1781 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12263f">
+  <title>SIAKAD — Mockup Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #0b192b;
+      --navy-900: #12263f;
+      --navy-850: #162d4a;
+      --navy-800: #1b3556;
+      --orange: #e8a23b;
+      --orange-soft: #fdf1dc;
+      --bg: #f0f4f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #142033;
+      --text-soft: #475569;
+      --muted: #728093;
+      --line: #e4ebf1;
+      --line-dark: #d8e2eb;
+      --success-bg: #e8f7ee;
+      --success: #157347;
+      --warning-bg: #fdf1dd;
+      --warning: #a4690e;
+      --info-bg: #e8f1fb;
+      --info: #2f5f9b;
+      --shadow-sm: 0 1px 2px rgba(15, 35, 58, 0.03), 0 8px 22px rgba(15, 35, 58, 0.04);
+      --shadow-md: 0 18px 50px rgba(15, 35, 58, 0.11);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --sidebar: 264px;
+      --font: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    svg { display: block; }
+    .ic { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .ic-sm { width: 16px; height: 16px; }
+    .ic-lg { width: 24px; height: 24px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .login-screen {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      background: var(--bg);
+    }
+    body.is-authed .login-screen { display: none; }
+
+    .login-brand {
+      position: relative;
+      overflow: hidden;
+      min-height: 100svh;
+      padding: 48px clamp(34px, 4.5vw, 68px) 38px;
+      color: #fff;
+      background:
+        radial-gradient(1100px 700px at 68% 108%, rgba(27, 53, 86, 0.34), transparent 64%),
+        linear-gradient(150deg, #152d4b 0%, #12263f 45%, #0d1e33 100%);
+      display: flex;
+      flex-direction: column;
+    }
+    .login-brand::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.35), transparent 72%);
+      pointer-events: none;
+    }
+    .brand-logo {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      width: max-content;
+    }
+    .logo-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .logo-copy strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.1;
+      letter-spacing: 0.09em;
+      font-weight: 800;
+    }
+    .logo-copy span {
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      color: #9fb0c5;
+      letter-spacing: 0.035em;
+    }
+    .brand-copy {
+      position: relative;
+      z-index: 2;
+      margin-block: auto;
+      max-width: 620px;
+      padding-block: 74px 45px;
+    }
+    .brand-copy h1 {
+      margin: 0;
+      max-width: 600px;
+      font-size: clamp(34px, 3.45vw, 54px);
+      line-height: 1.13;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .brand-copy > p {
+      margin: 22px 0 0;
+      max-width: 560px;
+      color: #b9c5d4;
+      font-size: clamp(13px, 1.16vw, 16px);
+      line-height: 1.75;
+    }
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin: 36px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #dce5ef;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .feature-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #ffdda2;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .feature-check .ic { width: 15px; height: 15px; stroke-width: 2.4; }
+    .brand-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      color: #8195ad;
+      font-size: 11.5px;
+    }
+    .brand-art { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .ring {
+      position: absolute;
+      border: 1px solid rgba(172, 198, 228, 0.12);
+      border-radius: 50%;
+      aspect-ratio: 1;
+    }
+    .ring-1 { width: 660px; left: -235px; bottom: -230px; }
+    .ring-2 { width: 820px; left: -315px; bottom: -310px; }
+    .ring-3 { width: 990px; left: -400px; bottom: -395px; }
+    .ring-4 { width: 1170px; left: -490px; bottom: -485px; }
+    .orbit {
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      right: -330px;
+      bottom: -110px;
+      border: 2px solid transparent;
+      border-top-color: rgba(232, 162, 59, 0.92);
+      border-radius: 50%;
+      transform: rotate(-26deg);
+      filter: drop-shadow(0 0 10px rgba(232,162,59,.18));
+    }
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 48px;
+      left: 82px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(232,162,59,.12);
+    }
+
+    .login-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px clamp(28px, 5vw, 72px);
+      background:
+        radial-gradient(700px 500px at 80% 10%, rgba(255,255,255,.8), transparent 65%),
+        var(--bg);
+    }
+    .login-box { width: min(100%, 508px); }
+    .login-box h2 {
+      margin: 0;
+      font-size: clamp(28px, 2.3vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+    .login-box .lede {
+      margin: 10px 0 26px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 24px;
+      border-radius: 11px;
+      background: #e6edf3;
+    }
+    .role-tab {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 10px;
+      color: #697789;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .role-tab:hover { color: var(--text); }
+    .role-tab[aria-selected="true"] {
+      color: var(--text);
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(15,35,58,.10);
+    }
+    .field { margin-bottom: 18px; }
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .field label {
+      color: #39485a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .field-link {
+      color: #36577c;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .field-link:hover { text-decoration: underline; }
+    .input-wrap { position: relative; }
+    .input-wrap .ic {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8a98a9;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      height: 52px;
+      border: 1px solid var(--line-dark);
+      border-radius: 10px;
+      padding: 0 16px 0 44px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      font-size: 13.5px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-wrap input::placeholder { color: #9aa7b6; }
+    .input-wrap input:focus {
+      border-color: #7c9abd;
+      box-shadow: 0 0 0 4px rgba(69, 116, 171, 0.10);
+    }
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 2px 0 22px;
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-soft);
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check input {
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      border: 1px solid #c6d2df;
+      border-radius: 4px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .check input::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px) scale(0);
+      transition: transform .15s;
+    }
+    .check input:checked { border-color: var(--navy-900); background: var(--navy-900); }
+    .check input:checked::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--navy-900);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, background .2s, box-shadow .2s;
+    }
+    .primary-btn:hover { background: #1a3555; box-shadow: 0 8px 18px rgba(18,38,63,.16); }
+    .primary-btn:active { transform: translateY(1px); }
+    .primary-btn.block { width: 100%; height: 52px; }
+    .login-help {
+      margin: 26px 0 0;
+      padding-top: 24px;
+      border-top: 1px solid #e0e7ee;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+    .login-help strong { color: #44546a; font-weight: 700; }
+    .login-help a {
+      color: var(--navy-800);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .login-help a:hover { text-decoration: underline; }
+
+    .app-shell {
+      display: none;
+      min-height: 100svh;
+      background: var(--bg);
+    }
+    body.is-authed .app-shell { display: block; }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      width: var(--sidebar);
+      display: flex;
+      flex-direction: column;
+      padding: 26px 18px 22px;
+      color: #dce6f1;
+      background:
+        radial-gradient(500px 340px at 30% 110%, rgba(35, 67, 105, .33), transparent 65%),
+        linear-gradient(180deg, #132a46 0%, #10243d 54%, #0d1f35 100%);
+      box-shadow: 10px 0 36px rgba(15, 35, 58, .05);
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px;
+      margin-bottom: 36px;
+    }
+    .sidebar-logo .logo-mark { width: 36px; height: 36px; border-radius: 9px; }
+    .sidebar-logo .logo-mark .ic { width: 19px; height: 19px; }
+    .sidebar-logo .logo-copy strong { font-size: 15px; letter-spacing: .075em; }
+    .sidebar-logo .logo-copy span { font-size: 9px; margin-top: 3px; }
+
+    .nav-label {
+      margin: 0 10px 12px;
+      color: #859bb4;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .nav-list { display: grid; gap: 3px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 43px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #aebfd1;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s, color .18s, transform .18s;
+    }
+    .nav-item .ic { width: 18px; height: 18px; color: #8ca3bc; transition: color .18s; }
+    .nav-item:hover { color: #fff; background: rgba(255,255,255,.055); }
+    .nav-item.active {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(39, 77, 120, .92), rgba(29, 62, 101, .7));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 14px rgba(0,0,0,.10);
+    }
+    .nav-item.active .ic { color: #ffd38b; }
+    .nav-item[data-view="krs"] .ic { color: #ffd38b; }
+    .nav-item.active[data-view="krs"] .ic { color: #ffd38b; }
+    .sidebar-bottom {
+      display: grid;
+      gap: 3px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+    .sidebar-bottom .nav-item { min-height: 40px; }
+
+    .main-wrap {
+      min-height: 100svh;
+      margin-left: var(--sidebar);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 30px;
+      background: rgba(246, 249, 251, .93);
+      border-bottom: 1px solid rgba(224, 233, 241, .9);
+      backdrop-filter: blur(14px);
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      place-items: center;
+      flex: none;
+    }
+    .searchbox {
+      position: relative;
+      width: min(100%, 460px);
+      flex: 0 1 460px;
+    }
+    .searchbox .ic {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #8795a6;
+      pointer-events: none;
+    }
+    .searchbox input {
+      width: 100%;
+      height: 43px;
+      border: 1px solid #dce6ef;
+      border-radius: 11px;
+      padding: 0 16px 0 44px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .searchbox input::placeholder { color: #8b98a7; }
+    .searchbox input:focus {
+      border-color: #9bb2cb;
+      box-shadow: 0 0 0 4px rgba(69, 116, 171, .08);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 37px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 8px;
+      background: #e4eef5;
+      color: #3c536a;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .term-chip .ic { width: 14px; height: 14px; color: #7b8fa5; }
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #e1e9f0;
+      border-radius: 10px;
+      background: #fff;
+      color: #52657b;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .icon-btn:hover { background: #f8fafc; border-color: #ccdae6; }
+    .icon-btn .ic { width: 18px; height: 18px; }
+    .notif-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e35454;
+      box-shadow: 0 0 0 2px #fff;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 0 2px 4px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #244a72, #142d49);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+      flex: none;
+    }
+    .profile-copy strong { display: block; font-size: 11.5px; line-height: 1.3; font-weight: 700; }
+    .profile-copy span { display: block; color: var(--muted); font-size: 9.5px; margin-top: 2px; }
+
+    .content {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 26px 30px 38px;
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: view-in .28s ease both; }
+    @keyframes view-in {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: clamp(25px, 2vw, 31px);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+    .page-head .sub {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .page-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 43px;
+      padding: 0 16px;
+      border: 1px solid #dce5ee;
+      border-radius: 9px;
+      background: #fff;
+      color: #31465d;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .18s, background .18s, box-shadow .18s;
+    }
+    .secondary-btn:hover { background: #f9fbfc; border-color: #c9d8e5; box-shadow: 0 4px 12px rgba(15,35,58,.04); }
+    .secondary-btn .ic { width: 15px; height: 15px; }
+    .primary-btn.small { min-height: 43px; padding: 0 16px; font-size: 11.5px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      min-height: 128px;
+      padding: 18px 20px 17px;
+      border: 1px solid rgba(226, 234, 241, .8);
+      border-radius: var(--radius-md);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label { color: #53657a; font-size: 11px; font-weight: 600; }
+    .stat-line {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-top: 5px;
+      line-height: 1;
+    }
+    .stat-value {
+      font-size: clamp(26px, 2.2vw, 32px);
+      letter-spacing: -0.055em;
+      font-weight: 800;
+    }
+    .stat-unit { color: #7a8797; font-size: 12px; }
+    .stat-note { margin-top: 10px; color: #8a96a5; font-size: 9.5px; }
+    .stat-note.positive { color: #6a7b8f; }
+    .mini-progress, .bar-track {
+      height: 5px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8edf2;
+    }
+    .mini-progress { margin-top: 10px; }
+    .mini-progress span, .bar-track span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+    .fill-orange { background: linear-gradient(90deg, #e39b2d, #efb24f); }
+    .fill-navy { background: linear-gradient(90deg, #163452, #2a547e); }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .dashboard-grid + .dashboard-grid { margin-top: 18px; }
+    .card {
+      border: 1px solid rgba(226, 234, 241, .85);
+      border-radius: var(--radius-md);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px 15px;
+    }
+    .card-head h2 {
+      margin: 0;
+      color: #203047;
+      font-size: 14px;
+      letter-spacing: -0.015em;
+      font-weight: 800;
+    }
+    .card-head .meta {
+      margin-top: 4px;
+      color: #8a96a5;
+      font-size: 9.5px;
+    }
+    .card-head .date { color: #7b8999; font-size: 9.5px; white-space: nowrap; }
+    .text-link {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #355a83;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .text-link:hover { text-decoration: underline; }
+
+    .schedule-list { padding: 0 22px 8px; }
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr) auto auto;
+      gap: 16px;
+      align-items: center;
+      min-height: 61px;
+      padding: 10px 0;
+      border-top: 1px solid #edf2f6;
+    }
+    .schedule-row:first-child { border-top: 0; }
+    .schedule-time strong {
+      display: block;
+      color: #263a51;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .005em;
+    }
+    .schedule-time span { display: block; margin-top: 2px; color: #94a0ae; font-size: 9.5px; }
+    .schedule-info { min-width: 0; }
+    .schedule-info strong {
+      display: block;
+      overflow: hidden;
+      color: #1f3044;
+      font-size: 11.8px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .schedule-info span {
+      display: block;
+      overflow: hidden;
+      margin-top: 3px;
+      color: #8794a3;
+      font-size: 9.5px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sks {
+      color: #6c7d90;
+      font-size: 9.5px;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 22px;
+      padding: 0 9px;
+      border-radius: 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+    .badge.success { color: var(--success); background: var(--success-bg); }
+    .badge.warning { color: var(--warning); background: var(--warning-bg); }
+    .badge.info { color: var(--info); background: var(--info-bg); }
+    .badge.neutral { color: #55677c; background: #eef3f7; }
+
+    .chart-wrap {
+      padding: 0 16px 14px 12px;
+    }
+    .chart {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .chart text {
+      fill: #93a0ae;
+      font-family: var(--font);
+      font-size: 10px;
+    }
+    .chart .axis-line { stroke: #e8eef3; stroke-width: 1; }
+    .chart .series { fill: none; stroke: #203c59; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart .point { fill: #fff; stroke: #203c59; stroke-width: 2; }
+    .chart .point-current { fill: var(--orange); stroke: var(--orange); }
+    .chart .dash { stroke: #c4d0dc; stroke-width: 1; stroke-dasharray: 4 4; }
+
+    .announcement-list { padding: 0 22px 8px; }
+    .announcement {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 0;
+      border-top: 1px solid #edf2f6;
+      text-decoration: none;
+    }
+    .announcement:first-child { border-top: 0; }
+    .announcement strong {
+      display: block;
+      color: #22354b;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .announcement span { display: block; margin-top: 4px; color: #8b98a7; font-size: 9.5px; }
+    .announcement .ic { width: 14px; height: 14px; margin-top: 3px; color: #9aa8b7; transition: transform .18s, color .18s; }
+    .announcement:hover .ic { transform: translateX(2px); color: var(--navy-800); }
+
+    .deadline-list { padding: 0 22px 10px; }
+    .deadline {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid #edf2f6;
+    }
+    .deadline:first-child { border-top: 0; }
+    .date-tile {
+      width: 44px;
+      height: 48px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      background: #f1f6f9;
+    }
+    .date-tile strong { color: #2a4057; font-size: 14px; line-height: 1; font-weight: 800; }
+    .date-tile span { color: #8190a0; font-size: 7.5px; font-weight: 700; letter-spacing: .05em; }
+    .deadline-copy strong {
+      display: block;
+      color: #23364c;
+      font-size: 10.8px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .deadline-copy span { display: block; margin-top: 3px; color: #8b98a7; font-size: 9.5px; }
+    .deadline-copy .badge { margin-top: 5px; min-height: 18px; padding: 0 7px; font-size: 7.5px; }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: #7e8c9c;
+      font-size: 10px;
+    }
+    .breadcrumb .sep { color: #b2bcc7; }
+    .term-tabs {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 18px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+    .term-tabs::-webkit-scrollbar { display: none; }
+    .term-tab {
+      min-height: 39px;
+      padding: 0 19px;
+      border: 1px solid #dce6ee;
+      border-radius: 999px;
+      background: #fff;
+      color: #66788b;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .18s, color .18s, border-color .18s;
+    }
+    .term-tab:hover { border-color: #b9ccdc; }
+    .term-tab.active {
+      border-color: var(--navy-900);
+      background: var(--navy-900);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(18,38,63,.14);
+    }
+    .krs-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 336px;
+      gap: 18px;
+      align-items: start;
+    }
+    .table-card { overflow: hidden; }
+    .table-card .card-head { padding-bottom: 8px; }
+    .table-scroll { overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      min-width: 710px;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .data-table thead th {
+      padding: 10px 12px;
+      border-top: 1px solid #edf2f6;
+      border-bottom: 1px solid #e8eef4;
+      color: #8c99a8;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: .075em;
+      text-align: left;
+      text-transform: uppercase;
+      background: #fbfcfd;
+      white-space: nowrap;
+    }
+    .data-table thead th:first-child { padding-left: 22px; }
+    .data-table thead th:last-child { padding-right: 22px; }
+    .data-table tbody td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #eef3f7;
+      color: #3f5063;
+      vertical-align: middle;
+    }
+    .data-table tbody td:first-child { padding-left: 22px; }
+    .data-table tbody td:last-child { padding-right: 22px; }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr:hover { background: #fbfdff; }
+    .course-code { color: #52677d; font-weight: 700; white-space: nowrap; }
+    .course-name { min-width: 190px; }
+    .course-name strong {
+      display: block;
+      color: #24374c;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .course-name span { display: block; margin-top: 2px; color: #8a97a5; font-size: 9.5px; }
+    .class-pill {
+      display: inline-grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f1f5f8;
+      color: #607489;
+      font-size: 8.5px;
+      font-weight: 700;
+    }
+    .schedule-cell { color: #5a6d81; font-size: 10px; line-height: 1.55; white-space: nowrap; }
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 22px;
+      color: #8391a1;
+      font-size: 10px;
+    }
+    .table-footer strong { color: #2b4058; font-size: 10.5px; }
+
+    .summary-card { padding: 20px; }
+    .summary-card h2 { margin: 0; font-size: 14px; font-weight: 800; }
+    .summary-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      color: #7d8b9b;
+      font-size: 10px;
+    }
+    .sks-total {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-top: 3px;
+      line-height: 1;
+    }
+    .sks-total strong { font-size: 30px; letter-spacing: -.06em; font-weight: 800; }
+    .sks-total span { color: #7e8b9a; font-size: 10px; }
+    .summary-card .bar-track { height: 6px; margin-top: 12px; }
+    .summary-rows { margin-top: 18px; border-top: 1px solid #edf2f6; }
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid #edf2f6;
+      color: #7f8c9b;
+      font-size: 10px;
+    }
+    .summary-row:last-child { border-bottom: 0; }
+    .summary-row strong { color: #334960; font-size: 10px; font-weight: 700; text-align: right; }
+    .notice-card { margin-top: 18px; padding: 20px; }
+    .notice-card h3 { margin: 0; font-size: 13px; font-weight: 800; }
+    .notice-card p {
+      margin: 9px 0 16px;
+      color: #7d8b9a;
+      font-size: 9.5px;
+      line-height: 1.75;
+    }
+    .notice-card .primary-btn { width: 100%; min-height: 38px; font-size: 9.5px; }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      background: rgba(7, 18, 31, .44);
+      backdrop-filter: blur(2px);
+    }
+    .sidebar-overlay.show { display: block; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 100;
+      transform: translate(-50%, 18px);
+      max-width: calc(100vw - 32px);
+      padding: 11px 16px;
+      border: 1px solid #d7e3ee;
+      border-radius: 10px;
+      background: #fff;
+      color: #31465e;
+      box-shadow: var(--shadow-md);
+      font-size: 11.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1280px) {
+      :root { --sidebar: 244px; }
+      .content { padding-inline: 24px; }
+      .topbar { padding-inline: 24px; }
+      .krs-layout { grid-template-columns: minmax(0, 1fr) 310px; }
+    }
+    @media (max-width: 1120px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .krs-layout { grid-template-columns: 1fr; }
+      .krs-side { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+      .notice-card { margin-top: 0; }
+      .profile-copy { display: none; }
+    }
+    @media (max-width: 1024px) {
+      .sidebar { transform: translateX(-103%); transition: transform .26s ease; box-shadow: 18px 0 48px rgba(7,18,31,.24); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .menu-toggle { display: grid; }
+      .topbar { padding-inline: 20px; }
+    }
+    @media (max-width: 900px) {
+      .login-screen { grid-template-columns: 1fr; }
+      .login-brand { min-height: 384px; padding: 34px 34px 30px; }
+      .brand-copy { padding-block: 52px 30px; }
+      .brand-copy h1 { font-size: 36px; }
+      .brand-copy > p { margin-top: 13px; }
+      .feature-list { display: none; }
+      .brand-footer { font-size: 10px; }
+      .login-panel { min-height: auto; padding: 46px 30px 54px; }
+      .login-box { width: min(100%, 520px); }
+      .ring-1, .ring-2, .ring-3, .ring-4 { opacity: .55; }
+      .orbit { right: -390px; bottom: -190px; }
+    }
+    @media (max-width: 820px) {
+      .topbar { gap: 12px; }
+      .searchbox { flex: 1 1 auto; width: auto; }
+      .term-chip { display: none; }
+      .content { padding: 22px 20px 34px; }
+      .page-head { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .page-actions { width: 100%; }
+      .page-actions .secondary-btn, .page-actions .primary-btn { flex: 1; }
+      .krs-side { grid-template-columns: 1fr; }
+      .notice-card { margin-top: 0; }
+    }
+    @media (max-width: 620px) {
+      .topbar { height: 68px; padding-inline: 16px; }
+      .top-actions { gap: 6px; }
+      .icon-btn { width: 38px; height: 38px; }
+      .profile { padding-left: 0; }
+      .avatar { width: 36px; height: 36px; }
+      .content { padding: 18px 16px 30px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+      .stat-card { min-height: 112px; }
+      .dashboard-grid { gap: 12px; }
+      .dashboard-grid + .dashboard-grid { margin-top: 12px; }
+      .card-head { padding: 17px 16px 13px; }
+      .schedule-list, .announcement-list, .deadline-list { padding-inline: 16px; }
+      .schedule-row {
+        grid-template-columns: 67px minmax(0, 1fr) auto;
+        gap: 12px;
+        padding-block: 12px;
+      }
+      .schedule-row .sks { display: none; }
+      .badge { font-size: 8px; }
+      .page-actions { flex-wrap: wrap; }
+      .page-actions .secondary-btn, .page-actions .primary-btn { flex: 1 1 auto; }
+      .term-tabs { margin-block: 14px; }
+      .table-footer { flex-direction: column; align-items: flex-start; gap: 4px; padding-inline: 16px; }
+      .summary-card, .notice-card { padding: 18px; }
+      .login-brand { min-height: 330px; padding: 27px 22px 24px; }
+      .brand-copy { padding-block: 40px 20px; }
+      .brand-copy h1 { font-size: clamp(29px, 8.6vw, 38px); }
+      .brand-copy > p { font-size: 12px; max-width: 430px; }
+      .login-panel { padding: 38px 22px 44px; }
+      .login-box h2 { font-size: 28px; }
+      .form-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .login-help { font-size: 10.5px; }
+    }
+    @media (max-width: 400px) {
+      .searchbox input { padding-left: 40px; font-size: 11px; }
+      .searchbox .ic { left: 13px; }
+      .icon-btn { width: 36px; height: 36px; }
+      .brand-copy h1 { font-size: 28px; }
+      .brand-copy > p { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24">
+      <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+      <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+      <path d="M16 2v4M8 2v4M3 10h18"></path>
+      <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M3 3v18h18"></path>
+      <path d="M18 17V9M13 17V5M8 17v-3"></path>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"></path>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path>
+      <path d="M1 14h6M9 8h6M17 16h6"></path>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <path d="m16 17 5-5-5-5M21 12H9"></path>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"></path>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <path d="m7 10 5 5 5-5M12 15V3"></path>
+    </symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24">
+      <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+      <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+      <circle cx="12" cy="10" r="2.5"></circle>
+    </symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24">
+      <path d="m2 9 10-5 10 5-10 5z"></path>
+      <path d="M6 11.4V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.6M22 9v6"></path>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+  </svg>
+
+  <main class="login-screen" aria-label="Halaman masuk SIAKAD">
+    <section class="login-brand">
+      <div class="brand-art" aria-hidden="true">
+        <span class="ring ring-1"></span>
+        <span class="ring ring-2"></span>
+        <span class="ring ring-3"></span>
+        <span class="ring ring-4"></span>
+        <span class="orbit"></span>
+      </div>
+      <div class="brand-logo">
+        <span class="logo-mark"><svg class="ic"><use href="#i-book"></use></svg></span>
+        <span class="logo-copy">
+          <strong>SIAKAD</strong>
+          <span>Universitas Cendana Nusantara</span>
+        </span>
+      </div>
+      <div class="brand-copy">
+        <h1>Satu pintu untuk seluruh kegiatan akademik Anda.</h1>
+        <p>Isi KRS, pantau nilai dan presensi, lihat jadwal kuliah, hingga bimbingan dengan dosen pembimbing akademik.</p>
+        <ul class="feature-list">
+          <li><span class="feature-check"><svg class="ic"><use href="#i-check"></use></svg></span>KRS dan perubahan rencana studi secara daring</li>
+          <li><span class="feature-check"><svg class="ic"><use href="#i-check"></use></svg></span>Nilai, KHS, dan transkrip yang selalu terbaru</li>
+          <li><span class="feature-check"><svg class="ic"><use href="#i-check"></use></svg></span>Jadwal kuliah, ujian, dan tenggat tugas dalam satu layar</li>
+        </ul>
+      </div>
+      <div class="brand-footer"><span>Biro Akademik dan Sistem Informasi</span><span>·</span><span>Versi 4.2</span></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-box">
+        <h2>Masuk ke akun Anda</h2>
+        <p class="lede">Gunakan akun yang terdaftar di Biro Akademik.</p>
+
+        <div class="role-tabs" role="tablist" aria-label="Pilih jenis akun">
+          <button class="role-tab" type="button" role="tab" aria-selected="true" data-role="Mahasiswa" data-label="NIM" data-placeholder="Contoh: 2210512034">Mahasiswa</button>
+          <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="Dosen" data-label="NIDN" data-placeholder="Masukkan NIDN">Dosen</button>
+          <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="Staf" data-label="NIP" data-placeholder="Masukkan NIP">Staf</button>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <div class="field-head"><label for="identity" id="identity-label">NIM</label></div>
+            <div class="input-wrap">
+              <svg class="ic"><use href="#i-cap"></use></svg>
+              <input id="identity" name="identity" type="text" inputmode="numeric" autocomplete="username" placeholder="Contoh: 2210512034">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="password">Kata sandi</label>
+              <a class="field-link" href="#" data-toast="Fitur lupa kata sandi adalah bagian dari demo.">Lupa kata sandi?</a>
+            </div>
+            <div class="input-wrap">
+              <svg class="ic"><use href="#i-settings"></use></svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi">
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="check"><input type="checkbox" name="remember"> Ingat saya di perangkat ini</label>
+          </div>
+          <button class="primary-btn block" type="submit">Masuk</button>
+        </form>
+
+        <p class="login-help">Mengalami kendala masuk? Hubungi Biro Akademik di <strong><a href="mailto:akademik@cendana.example">akademik@cendana.example</a></strong> pada jam kerja, Senin sampai Jumat.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-logo">
+        <span class="logo-mark"><svg class="ic"><use href="#i-book"></use></svg></span>
+        <span class="logo-copy"><strong>SIAKAD</strong><span>Univ. Cendana Nusantara</span></span>
+      </div>
+
+      <p class="nav-label">Menu Utama</p>
+      <nav class="nav-list">
+        <button class="nav-item active" type="button" data-view="dashboard">
+          <svg class="ic"><use href="#i-grid"></use></svg><span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-view="krs">
+          <svg class="ic"><use href="#i-clipboard"></use></svg><span>KRS Online</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="Menu Jadwal Kuliah belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-calendar"></use></svg><span>Jadwal Kuliah</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="Menu Nilai dan KHS belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-chart"></use></svg><span>Nilai dan KHS</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="Menu Transkrip belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-file"></use></svg><span>Transkrip</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="Menu Presensi belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-check-circle"></use></svg><span>Presensi</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="Menu Keuangan belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-wallet"></use></svg><span>Keuangan</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="Menu Bimbingan Akademik belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-users"></use></svg><span>Bimbingan Akademik</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" type="button" data-toast="Menu Pengaturan belum termasuk dalam mockup ini.">
+          <svg class="ic"><use href="#i-settings"></use></svg><span>Pengaturan</span>
+        </button>
+        <button class="nav-item" type="button" id="logout-btn">
+          <svg class="ic"><use href="#i-logout"></use></svg><span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">
+          <svg class="ic"><use href="#i-menu"></use></svg>
+        </button>
+
+        <label class="searchbox">
+          <span class="sr-only">Cari mata kuliah, dosen, atau menu</span>
+          <svg class="ic"><use href="#i-search"></use></svg>
+          <input type="search" placeholder="Cari mata kuliah, dosen, atau menu" id="global-search">
+        </label>
+
+        <div class="top-actions">
+          <button class="term-chip" type="button" data-toast="Pilihan semester adalah bagian dari demo.">
+            Ganjil 2026/2027 <svg class="ic"><use href="#i-chevron-down"></use></svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Notifikasi" data-toast="Tidak ada notifikasi baru.">
+            <svg class="ic"><use href="#i-bell"></use></svg><span class="notif-dot"></span>
+          </button>
+          <button class="profile" type="button" data-toast="Menu profil adalah bagian dari demo.">
+            <span class="avatar">RP</span>
+            <span class="profile-copy"><strong>Raka Pratama</strong><span>2210512034</span></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-head">
+            <div>
+              <h1 id="dashboard-title">Dashboard Akademik</h1>
+              <p class="sub">Selamat malam, Raka. Ringkasan studi Anda pada Semester 5, Teknik Informatika.</p>
+            </div>
+            <div class="page-actions">
+              <button class="secondary-btn" type="button" data-toast="Cetak KHS disiapkan untuk demo.">Cetak KHS</button>
+              <button class="primary-btn small" type="button" data-view="krs">Lihat KRS Semester Ini</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-label">IPK Kumulatif</div>
+              <div class="stat-line"><span class="stat-value">3,62</span></div>
+              <div class="stat-note">Skala 4,00</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">IPS Semester 4</div>
+              <div class="stat-line"><span class="stat-value">3,71</span></div>
+              <div class="stat-note positive">Naik 0,03 dari Semester 3</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">SKS Ditempuh</div>
+              <div class="stat-line"><span class="stat-value">78</span><span class="stat-unit">/144</span></div>
+              <div class="mini-progress" aria-label="54 persen SKS ditempuh"><span class="fill-orange" style="width:54%"></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">Kehadiran Semester Ini</div>
+              <div class="stat-line"><span class="stat-value">94%</span></div>
+              <div class="mini-progress" aria-label="94 persen kehadiran"><span class="fill-navy" style="width:94%"></span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>Jadwal Kuliah Hari Ini</h2>
+                <span class="date">Rabu, 2 Desember 2026</span>
+              </div>
+              <div class="schedule-list">
+                <div class="schedule-row">
+                  <div class="schedule-time"><strong>08.00</strong><span>09.40 WIB</span></div>
+                  <div class="schedule-info"><strong>Basis Data Lanjut</strong><span>Lab Komputer 3.2 · Dr. Ayu Lestari, M.Kom.</span></div>
+                  <span class="sks">3 SKS</span>
+                  <span class="badge success">Selesai</span>
+                </div>
+                <div class="schedule-row">
+                  <div class="schedule-time"><strong>10.00</strong><span>11.40 WIB</span></div>
+                  <div class="schedule-info"><strong>Pemrograman Web</strong><span>Ruang 4.07 · Ir. Bambang Hartono, M.T.</span></div>
+                  <span class="sks">3 SKS</span>
+                  <span class="badge success">Berlangsung</span>
+                </div>
+                <div class="schedule-row">
+                  <div class="schedule-time"><strong>13.00</strong><span>14.40 WIB</span></div>
+                  <div class="schedule-info"><strong>Kecerdasan Buatan</strong><span>Ruang 2.11 · Prof. Dewi Anggraini, Ph.D.</span></div>
+                  <span class="sks">3 SKS</span>
+                  <span class="badge info">Akan datang</span>
+                </div>
+                <div class="schedule-row">
+                  <div class="schedule-time"><strong>15.30</strong><span>17.10 WIB</span></div>
+                  <div class="schedule-info"><strong>Rekayasa Perangkat Lunak</strong><span>Ruang 4.02 · Hendra Wijaya, M.Kom.</span></div>
+                  <span class="sks">3 SKS</span>
+                  <span class="badge info">Akan datang</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Perkembangan IPS</h2><div class="meta">Semester 1 sampai 5</div></div>
+              </div>
+              <div class="chart-wrap">
+                <svg class="chart" viewBox="0 0 620 282" role="img" aria-label="Grafik perkembangan IPS dari 3,42 pada semester 1 menjadi 3,71 pada semester 4">
+                  <defs>
+                    <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#dfe9f2" stop-opacity=".72"></stop>
+                      <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <g class="axis-line">
+                    <line x1="52" y1="34" x2="588" y2="34"></line>
+                    <line x1="52" y1="92" x2="588" y2="92"></line>
+                    <line x1="52" y1="150" x2="588" y2="150"></line>
+                    <line x1="52" y1="208" x2="588" y2="208"></line>
+                  </g>
+                  <text x="20" y="38">4,0</text>
+                  <text x="20" y="96">3,5</text>
+                  <text x="20" y="154">3,0</text>
+                  <text x="20" y="212">2,5</text>
+
+                  <path d="M70 152 C 140 139, 175 121, 230 112 C 298 101, 335 79, 400 75 C 454 72, 492 67, 540 62 L540 236 L70 236 Z" fill="url(#chart-fill)"></path>
+                  <path class="series" d="M70 152 C 140 139, 175 121, 230 112 C 298 101, 335 79, 400 75 C 454 72, 492 67, 540 62"></path>
+
+                  <circle class="point" cx="70" cy="152" r="4"></circle>
+                  <circle class="point" cx="230" cy="112" r="4"></circle>
+                  <circle class="point" cx="400" cy="75" r="4"></circle>
+                  <circle class="point point-current" cx="540" cy="62" r="5.5"></circle>
+
+                  <text x="53" y="143" fill="#516579" font-size="10">3,42</text>
+                  <text x="211" y="103" fill="#516579" font-size="10">3,55</text>
+                  <text x="378" y="66" fill="#516579" font-size="10">3,68</text>
+                  <text x="521" y="53" fill="#516579" font-size="10">3,71</text>
+
+                  <line class="dash" x1="540" y1="62" x2="540" y2="236"></line>
+                  <text x="540" y="256" text-anchor="middle" font-style="italic">berjalan</text>
+                  <text x="70" y="256" text-anchor="middle">Smt 1</text>
+                  <text x="230" y="256" text-anchor="middle">Smt 2</text>
+                  <text x="400" y="256" text-anchor="middle">Smt 3</text>
+                  <text x="540" y="256" text-anchor="middle">Smt 4</text>
+                  <text x="588" y="256" text-anchor="middle">Smt 5</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>Pengumuman Akademik</h2>
+                <button class="text-link" type="button" data-toast="Semua pengumuman dibuka pada versi lengkap.">Lihat semua</button>
+              </div>
+              <div class="announcement-list">
+                <a class="announcement" href="#" data-toast="Detail pengumuman dibuka pada versi lengkap.">
+                  <div><strong>Pengisian KRS Semester Genap dibuka 14 sampai 25 Januari 2027</strong><span>Biro Akademik · 1 Desember 2026</span></div>
+                  <svg class="ic"><use href="#i-arrow-right"></use></svg>
+                </a>
+                <a class="announcement" href="#" data-toast="Detail pengumuman dibuka pada versi lengkap.">
+                  <div><strong>Jadwal Ujian Akhir Semester Ganjil telah diterbitkan</strong><span>Fakultas Ilmu Komputer · 28 November 2026</span></div>
+                  <svg class="ic"><use href="#i-arrow-right"></use></svg>
+                </a>
+                <a class="announcement" href="#" data-toast="Detail pengumuman dibuka pada versi lengkap.">
+                  <div><strong>Pendaftaran Beasiswa Prestasi Akademik ditutup 20 Desember 2026</strong><span>Kemahasiswaan · 24 November 2026</span></div>
+                  <svg class="ic"><use href="#i-arrow-right"></use></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h2>Tenggat Terdekat</h2></div>
+              <div class="deadline-list">
+                <div class="deadline">
+                  <div class="date-tile"><strong>05</strong><span>DES</span></div>
+                  <div class="deadline-copy"><strong>Tugas Besar Pemrograman Web</strong><span>Unggah via e-learning, 23.59</span></div>
+                </div>
+                <div class="deadline">
+                  <div class="date-tile"><strong>12</strong><span>DES</span></div>
+                  <div class="deadline-copy"><strong>Kuis 3 Kecerdasan Buatan</strong><span>Ruang 2.11, 13.00</span></div>
+                </div>
+                <div class="deadline">
+                  <div class="date-tile"><strong>20</strong><span>DES</span></div>
+                  <div class="deadline-copy"><strong>Pembayaran UKT Semester Genap</strong><span class="badge warning">Belum dibayar</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-krs" aria-labelledby="krs-title">
+          <div class="breadcrumb"><span>Akademik</span><span class="sep">/</span><span>KRS Online</span></div>
+          <div class="page-head">
+            <div>
+              <h1 id="krs-title">Kartu Rencana Studi</h1>
+              <p class="sub">Semester 5 · Ganjil 2026/2027 · Teknik Informatika, Fakultas Ilmu Komputer</p>
+            </div>
+            <div class="page-actions">
+              <button class="secondary-btn" type="button" data-toast="Unduh PDF disiapkan untuk demo."><svg class="ic"><use href="#i-download"></use></svg>Unduh PDF</button>
+              <button class="primary-btn small" type="button" data-toast="Cetak KRS disiapkan untuk demo."><svg class="ic"><use href="#i-printer"></use></svg>Cetak KRS</button>
+            </div>
+          </div>
+
+          <div class="term-tabs" aria-label="Pilih semester">
+            <button class="term-tab active" type="button">Ganjil 2026/2027</button>
+            <button class="term-tab" type="button" data-toast="Semester Genap 2025/2026 dibuka pada versi lengkap.">Genap 2025/2026</button>
+            <button class="term-tab" type="button" data-toast="Semester Ganjil 2025/2026 dibuka pada versi lengkap.">Ganjil 2025/2026</button>
+          </div>
+
+          <div class="krs-layout">
+            <article class="card table-card">
+              <div class="card-head">
+                <div><h2>Mata Kuliah yang Diambil</h2></div>
+                <span class="date">6 mata kuliah · 17 SKS</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Kelas</th><th>Jadwal</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="course-code">IF501</td>
+                      <td class="course-name"><strong>Basis Data Lanjut</strong><span>Dr. Ayu Lestari, M.Kom.</span></td>
+                      <td>3</td><td><span class="class-pill">A</span></td>
+                      <td class="schedule-cell">Rabu, 08.00 – 09.40<br>Lab Komputer 3.2</td>
+                      <td><span class="badge success">Disetujui</span></td>
+                    </tr>
+                    <tr>
+                      <td class="course-code">IF502</td>
+                      <td class="course-name"><strong>Pemrograman Web</strong><span>Ir. Bambang Hartono, M.T.</span></td>
+                      <td>3</td><td><span class="class-pill">B</span></td>
+                      <td class="schedule-cell">Rabu, 10.00 – 11.40<br>Ruang 4.07</td>
+                      <td><span class="badge success">Disetujui</span></td>
+                    </tr>
+                    <tr>
+                      <td class="course-code">IF503</td>
+                      <td class="course-name"><strong>Kecerdasan Buatan</strong><span>Prof. Dewi Anggraini, Ph.D.</span></td>
+                      <td>3</td><td><span class="class-pill">A</span></td>
+                      <td class="schedule-cell">Rabu, 13.00 – 14.40<br>Ruang 2.11</td>
+                      <td><span class="badge success">Disetujui</span></td>
+                    </tr>
+                    <tr>
+                      <td class="course-code">IF504</td>
+                      <td class="course-name"><strong>Rekayasa Perangkat Lunak</strong><span>Hendra Wijaya, M.Kom.</span></td>
+                      <td>3</td><td><span class="class-pill">C</span></td>
+                      <td class="schedule-cell">Rabu, 15.30 – 17.10<br>Ruang 4.02</td>
+                      <td><span class="badge success">Disetujui</span></td>
+                    </tr>
+                    <tr>
+                      <td class="course-code">IF505</td>
+                      <td class="course-name"><strong>Jaringan Komputer</strong><span>Dr. Irfan Maulana, M.T.</span></td>
+                      <td>3</td><td><span class="class-pill">A</span></td>
+                      <td class="schedule-cell">Kamis, 08.00 – 09.40<br>Lab Jaringan 1.4</td>
+                      <td><span class="badge success">Disetujui</span></td>
+                    </tr>
+                    <tr>
+                      <td class="course-code">UM502</td>
+                      <td class="course-name"><strong>Kewirausahaan Digital</strong><span>Sari Nuralni, M.M.</span></td>
+                      <td>2</td><td><span class="class-pill">D</span></td>
+                      <td class="schedule-cell">Jumat, 09.00 – 10.40<br>Ruang 1.05</td>
+                      <td><span class="badge warning">Menunggu</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span>Perubahan KRS hanya dapat diajukan melalui Dosen PA.</span>
+                <strong>Total 17 SKS</strong>
+              </div>
+            </article>
+
+            <aside class="krs-side">
+              <article class="card summary-card">
+                <h2>Ringkasan KRS</h2>
+                <div class="summary-label"><span>Beban SKS</span><span>Maksimal 24 SKS</span></div>
+                <div class="sks-total"><strong>17</strong><span>SKS</span></div>
+                <div class="bar-track" aria-label="17 dari 24 SKS"><span class="fill-orange" style="width:71%"></span></div>
+                <div class="summary-rows">
+                  <div class="summary-row"><span>Status KRS</span><span class="badge warning">Menunggu 1 persetujuan</span></div>
+                  <div class="summary-row"><span>Dosen PA</span><strong>Dr. Rina Kusumawati, M.T.</strong></div>
+                  <div class="summary-row"><span>Dasar SKS</span><strong>IPS Smt 4 = 3,71</strong></div>
+                </div>
+              </article>
+
+              <article class="card notice-card">
+                <h3>Perlu Perhatian</h3>
+                <p>Kewirausahaan Digital belum disetujui. Hubungi Dosen PA agar KRS Anda tervalidasi sebelum ujian akhir semester.</p>
+                <button class="primary-btn" type="button" data-toast="Menghubungi Dosen PA adalah bagian dari demo.">Hubungi Dosen PA</button>
+              </article>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const body = document.body;
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      if (!message) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('[data-toast]');
+      if (target) {
+        event.preventDefault();
+        showToast(target.dataset.toast);
+      }
+    });
+
+    const tabs = document.querySelectorAll('.role-tab');
+    const identityLabel = document.getElementById('identity-label');
+    const identityInput = document.getElementById('identity');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        identityLabel.textContent = tab.dataset.label;
+        identityInput.placeholder = tab.dataset.placeholder;
+        identityInput.value = '';
+        identityInput.focus();
+      });
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      body.classList.add('is-authed');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
+    const views = document.querySelectorAll('.view');
+    const navItems = document.querySelectorAll('[data-view]');
+
+    function setView(name) {
+      if (name !== 'dashboard' && name !== 'krs') return;
+      views.forEach((view) => view.classList.toggle('active', view.id === `view-${name}`));
+      document.querySelectorAll('.nav-item[data-view]').forEach((item) => {
+        item.classList.toggle('active', item.dataset.view === name);
+      });
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => setView(item.dataset.view));
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const menuToggle = document.getElementById('menu-toggle');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
+    });
+    overlay.addEventListener('click', closeSidebar);
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      body.classList.remove('is-authed');
+      closeSidebar();
+      document.getElementById('login-form').reset();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
+    const search = document.getElementById('global-search');
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        showToast(search.value.trim() ? `Pencarian “${search.value.trim()}” adalah bagian dari demo.` : 'Ketik kata kunci untuk mencari.');
+      }
+    });
+
+    document.querySelectorAll('.term-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.toast) return;
+        document.querySelectorAll('.term-tab').forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeSidebar();
+    });
+  </script>
+</body>
+</html>
